@@ -12,7 +12,7 @@ cat = {
 rows = []
 for sid, s in states.items():
     entry = {"id": sid, "name": s["name"]}
-    for key, fname in (("routing", f"{sid}-routing.zip"), ("map", f"{sid}-map.pmtiles")):
+    for key, fname in (("routing", f"{sid}-routing.zip"), ("map", f"{sid}-map.pmtiles"), ("search", f"{sid}-search.db")):
         p = os.path.join(outdir, fname)
         if os.path.exists(p):
             size = os.path.getsize(p)
@@ -20,7 +20,7 @@ for sid, s in states.items():
                 sys.exit(f"{fname} is {size} bytes, over GitHub's 2 GiB release-file limit")
             entry[key] = {"url": f"https://github.com/{REPO}/releases/download/{tag}/{fname}", "bytes": size, "version": built}
     cat["states"].append(entry)
-    rows.append(f"{s['name']:<30} routing {entry.get('routing', {}).get('bytes', 0) / 1e6:8.1f} MB   map {entry.get('map', {}).get('bytes', 0) / 1e6:8.1f} MB")
+    rows.append(f"{s['name']:<30} routing {entry.get('routing', {}).get('bytes', 0) / 1e6:8.1f} MB   map {entry.get('map', {}).get('bytes', 0) / 1e6:8.1f} MB   search {entry.get('search', {}).get('bytes', 0) / 1e6:7.1f} MB")
 with open(os.path.join(outdir, "packs.json"), "w") as fh:
     json.dump(cat, fh, indent=1)
 print("\n".join(rows))
