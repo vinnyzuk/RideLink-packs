@@ -68,7 +68,7 @@ for s in $STATES; do
   log "  $s"
   tools osmium extract -O --set-bounds -p "/w/data/$s-extract.geojson" /w/data/australia.osm.pbf -o "/w/maps/$s.osm.pbf"
   docker run --rm -u "$U" -e JAVA_TOOL_OPTIONS="-Xmx$PLANETILER_HEAP" -v "$WORK/maps":/data "$PLANETILER_IMAGE" \
-    --download --osm-path="/data/$s.osm.pbf" --output="/data/$s.pmtiles" --force --nodemap-type=array
+    --download --osm-path="/data/$s.osm.pbf" --output="/data/$s.pmtiles" --force --nodemap-type=sparsearray
   mv "maps/$s.pmtiles" "out/$s-map.pmtiles"
 done
 
